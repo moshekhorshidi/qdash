@@ -1,0 +1,29 @@
+# docker compose up demo          -> http://localhost:8501  (sales example)
+# docker compose up stock         -> http://localhost:8502  (Stock_Dashboard regression example)
+# docker compose up site          -> http://localhost:8000  (GitHub Pages site preview)
+# docker compose run --rm test    -> lint + test suite
+services:
+  demo:
+    build: .
+    image: qdash:dev
+    ports: ["8501:8501"]
+    volumes: [".:/app"]
+
+  stock:
+    image: qdash:dev
+    depends_on: [demo]
+    command: ["streamlit", "run", "examples/stock_app.py", "--server.address=0.0.0.0", "--server.port=8501"]
+    ports: ["8502:8501"]
+    volumes: [".:/app"]
+
+  test:
+    image: qdash:dev
+    build: .
+    command: ["sh", "-c", "ruff check . && ruff format --check . && pytest"]
+    volumes: [".:/app"]
+
+  site:
+    image: qdash:dev
+    command: ["python", "-m", "http.server", "8000", "--directory", "site"]
+    ports: ["8000:8000"]
+    volumes: [".:/app"]

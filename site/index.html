@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QDash</title>
+<meta name="claude:search" content="Project website for QDash, an open-source Python library that turns a Pandas DataFrame into an interactive Streamlit dashboard from about fifteen lines of declarative code. Visitors read the quick start beside a live in-browser demo of the resulting sales dashboard, with working sidebar filters, KPI cards, bar, pie and line charts and a data table, then the API reference, filtering rules, architecture and roadmap. Deep green landing page in the style of a library home page or GitHub Pages docs site.">
+<meta name="description" content="QDash turns a Pandas DataFrame into an interactive Streamlit dashboard. Declare filters, KPIs, charts and a table; QDash wires them to one shared filtered dataset.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--g:light-dark(#00463c,#00332c);--g2:light-dark(#0a5a4d,#0b443b);--lime:#e6f5c8;--limeM:#b9d4a6;--coral:#ff6f59;
+--bg:light-dark(#ffffff,#0b1513);--ink:light-dark(#0f201c,#e6eee9);--mute:light-dark(#4a5d57,#9db1aa);--line:light-dark(#d6e1dc,#21332e);--soft:light-dark(#f1f6f3,#111f1c);--acc:light-dark(#00463c,#a9e3b8);
+--code:#062b25;--codeInk:#e6f5c8;
+--st-bg:light-dark(#ffffff,#0e1117);--st-side:light-dark(#f0f2f6,#262730);--st-ink:light-dark(#31333f,#fafafa);--st-mute:light-dark(#6b6f80,#a3a8b8);--st-line:light-dark(#e6e9ef,#3a3b47);--st-grid:light-dark(#e6eaf1,#31333f);--st-red:#ff4b4b;
+--c1:light-dark(#0068c9,#83c9ff);--c2:light-dark(#83c9ff,#0068c9);--c3:light-dark(#ff2b2b,#ffabab);--t1:light-dark(#fff,#0e1117);--t2:light-dark(#0e1117,#fff);--t3:light-dark(#fff,#0e1117);
+--info-bg:light-dark(#e8f2fc,#1c2a3a);--info-ink:light-dark(#004280,#c7ebff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:700;line-height:1.05;margin:0}
+h1{font-size:clamp(36px,5.2vw,56px);letter-spacing:-.02em}
+h2{font-size:clamp(28px,3.4vw,40px);letter-spacing:-.015em;max-width:22ch}
+h3{font-size:19px;line-height:1.25}
+p{margin:0}
+a{color:inherit}
+code,pre,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+code{overflow-wrap:anywhere;font-size:.9em}
+pre,.scroll{overflow-x:auto}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* hero */
+.hero{background:var(--g);color:#fff;padding-top:0}
+.nav{display:flex;align-items:center;gap:24px;min-height:68px;border-bottom:1px solid #ffffff1f;margin-bottom:clamp(28px,4vw,56px)}
+.brand{display:flex;align-items:center;gap:10px;font:700 21px "Inter Tight",Inter,sans-serif;text-decoration:none;color:#fff;flex:none}
+.links{display:flex;gap:4px 20px;margin-left:auto;font-size:15px;white-space:nowrap}
+.links a{color:var(--lime);text-decoration:none;padding:10px 0;flex:none}
+.links a:hover{color:#fff;text-decoration:underline}
+@media(max-width:900px){.nav{flex-wrap:wrap;gap:0 16px;padding-block:8px}.links{margin-left:0;width:100%;overflow-x:auto;padding-bottom:4px}}
+.stage{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,3.5vw,48px);align-items:start}
+@media(max-width:1000px){.stage{grid-template-columns:minmax(0,1fr)}}
+.lede{font-size:18px;color:var(--lime);margin-top:20px;max-width:46ch}
+.install{display:flex;align-items:center;gap:8px;margin-top:26px;background:#00000033;border:1px solid #ffffff24;border-radius:10px;padding:6px 6px 6px 14px}
+.install code{flex:1;font-size:14px;color:#fff;padding-block:8px;overflow-wrap:anywhere}
+.copy{flex:none;min-height:40px;padding:0 14px;border-radius:8px;border:1px solid #ffffff40;background:#ffffff14;color:#fff;font-size:14px}
+.copy:hover{background:#ffffff26}
+.note{font-size:14px;color:var(--limeM);margin-top:10px}
+.panel{margin:28px 0 0;background:var(--code);border-radius:12px;border:1px solid #ffffff1a;overflow:hidden}
+.panel header{display:flex;align-items:center;justify-content:space-between;padding:6px 8px 6px 16px;border-bottom:1px solid #ffffff14;font-size:13px;color:var(--limeM)}
+.panel pre{margin:0;padding:14px 0;font-size:13px;line-height:1.62;color:var(--codeInk)}
+.ln{display:block;padding:0 16px;border-left:3px solid transparent;transition:background .15s}
+.ln.hl{background:#ffffff1c;border-left-color:var(--coral)}
+.ln i{font-style:normal}.ln .s{color:#ffc9a8}.ln .n{color:#ffb4a6}.ln .k{color:#8fd3ff}.ln .f{color:#c7f08b}.ln .c{color:#86a79c}
+
+/* fake browser + streamlit app */
+.app{background:var(--st-bg);color:var(--st-ink);border-radius:12px;overflow:hidden;box-shadow:0 30px 60px -20px #00000080,0 0 0 1px #ffffff1a;font-family:"Source Sans 3","Source Sans Pro",system-ui,sans-serif;display:flex;flex-direction:column}
+.chrome{display:flex;align-items:center;gap:10px;padding:9px 12px;background:light-dark(#e4e7ec,#1b1c24);flex:none}
+.dots{display:flex;gap:6px;flex:none}.dots i{width:11px;height:11px;border-radius:50%;background:light-dark(#c5cad3,#3b3d4a)}
+.url{flex:1;background:var(--st-bg);border-radius:6px;padding:3px 10px;font-size:13px;color:var(--st-mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.body{display:grid;grid-template-columns:200px minmax(0,1fr);flex:1;min-height:0}
+@media(min-width:1001px){.stage{align-items:stretch}.right{position:relative;min-height:720px}.app{position:absolute;inset:0}.body main,.body aside{overflow-y:auto}}
+@media(max-width:620px){.body{grid-template-columns:minmax(0,1fr)}}
+aside{background:var(--st-side);padding:18px 14px}
+aside h4{font:600 19px "Source Sans 3",sans-serif;margin:0 0 12px}
+.fl{margin-bottom:14px;border-radius:8px;transition:box-shadow .15s}
+.fl.hl,.hlt.hl{box-shadow:0 0 0 2px var(--coral)}
+.fl label{display:block;font-size:14px;margin-bottom:4px}
+.box{display:flex;flex-wrap:wrap;gap:4px;background:var(--st-bg);border:1px solid var(--st-line);border-radius:8px;padding:5px;min-height:38px}
+.chip{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:6px;padding:2px 8px;font:14px "Source Sans 3",sans-serif;min-height:26px}
+.chip.on{background:var(--st-red);color:#fff}
+.chip.off{background:transparent;color:var(--st-mute);border:1px dashed var(--st-line)}
+.chip.off:hover{color:var(--st-ink);border-color:var(--st-mute)}
+.ph{font-size:14px;color:var(--st-mute);padding:3px 4px}
+.add{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+.reset{width:100%;min-height:40px;border-radius:8px;border:1px solid var(--st-line);background:var(--st-bg);color:var(--st-ink);font:15px "Source Sans 3",sans-serif;margin-top:4px}
+.reset:hover{border-color:var(--st-red);color:var(--st-red)}
+.reset.hl{box-shadow:0 0 0 2px var(--coral)}
+main{padding:22px clamp(14px,2.2vw,28px) 28px}
+.sttitle{font:700 30px/1.15 "Source Sans 3",sans-serif;margin:0 0 18px;padding:4px;border-radius:6px}
+.row{display:grid;gap:16px;margin-bottom:14px}
+.r3{grid-template-columns:repeat(3,minmax(0,1fr))}.r2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:480px){.r3,.r2{grid-template-columns:minmax(0,1fr)}}
+.kpi{padding:4px;border-radius:6px}
+.kpi span{display:block;font-size:14px;color:var(--st-ink)}
+.kpi b{display:block;font-weight:400;font-size:clamp(22px,2.3vw,30px);line-height:1.3;font-variant-numeric:tabular-nums;white-space:nowrap}
+.chart{border-radius:6px;padding:2px}
+.chart svg{display:block;width:100%;height:240px;overflow:visible}
+.chart svg text{font-family:"Source Sans 3",sans-serif;fill:var(--st-ink)}
+.info{background:var(--info-bg);color:var(--info-ink);border-radius:8px;padding:14px 16px;font-size:15px;margin-bottom:16px}
+.cap{color:var(--st-mute);font-size:14px;margin:2px 0 8px}
+.sub{font:600 22px "Source Sans 3",sans-serif;margin:16px 0 2px}
+.grid{max-height:290px;overflow:auto;border:1px solid var(--st-line);border-radius:8px}
+.grid table{border-collapse:collapse;width:100%;font-size:13.5px;font-variant-numeric:tabular-nums}
+.grid th{position:sticky;top:0;background:var(--st-side);font-weight:400;color:var(--st-mute);text-align:left;padding:5px 9px;white-space:nowrap;border-bottom:1px solid var(--st-line)}
+.grid td{padding:4px 9px;border-bottom:1px solid var(--st-line);white-space:nowrap}
+.grid td.r,.grid th.r{text-align:right}
+.readout{margin-top:28px;padding:16px 18px;border-radius:10px;background:#00000029;color:var(--lime);font-size:16px}
+.readout b{color:#fff;font-size:20px}
+.readout code{color:#fff}
+.sample{font-size:13px;color:var(--limeM);margin-top:8px}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));list-style:none;margin:clamp(32px,5vw,56px) 0 0;padding:0;border-top:1px solid #ffffff33}
+.figs li{padding:18px 16px 0 0;border-right:1px solid #ffffff1f;margin-right:16px}
+.figs li:last-child{border-right:0}
+.figs b{display:block;font:700 clamp(30px,3.6vw,44px)/1 "Inter Tight",sans-serif;color:#fff}
+.figs span{display:block;color:var(--lime);font-size:15px;margin-top:6px}
+@media(max-width:700px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.figs li:nth-child(2){border-right:0}.figs li{margin-bottom:12px}}
+
+/* lower sections */
+section.band{border-top:1px solid var(--line)}
+section.alt{background:var(--soft)}
+.head{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px 48px;align-items:end;margin-bottom:clamp(28px,4vw,44px)}
+.head p{color:var(--mute);font-size:17px;max-width:60ch}
+@media(max-width:900px){.head{grid-template-columns:minmax(0,1fr)}}
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:10px;margin-bottom:36px}
+.step{flex:1 1 170px;border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--bg)}
+.step b{display:block;font:700 17px "Inter Tight",sans-serif;color:var(--acc)}
+.step span{display:block;font-size:15px;color:var(--mute);margin-top:4px}
+.step.key{background:var(--g);border-color:var(--g);color:#fff}
+.step.key b{color:#fff}.step.key span{color:var(--lime)}
+.arrow{flex:none;align-self:center;color:var(--mute);font-size:22px}
+@media(max-width:700px){.arrow{display:none}}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
+.rules{list-style:none;margin:0;padding:0}
+.rules li{padding:13px 0;border-bottom:1px solid var(--line)}
+.rules li:first-child{padding-top:0}
+.rules b{color:var(--acc)}
+.code{position:relative;margin:0}
+.code pre{background:var(--code);color:var(--codeInk);border-radius:12px;margin:0;padding:16px 0;font-size:14px;line-height:1.6}
+.code .copy{position:absolute;top:8px;right:8px;min-height:36px;font-size:13px}
+.code figcaption~.copy{top:40px}
+.code figcaption{font-size:14px;color:var(--mute);margin-bottom:8px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media(max-width:900px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps h3{margin-bottom:10px}
+.steps p{color:var(--mute);font-size:15px;margin-top:10px}
+.docker{margin-top:28px;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:20px;align-items:start;padding-top:24px;border-top:1px solid var(--line)}
+@media(max-width:900px){.docker{grid-template-columns:minmax(0,1fr)}}
+.docker p{color:var(--mute);font-size:15px;margin-top:8px}
+table.t{width:100%;border-collapse:collapse;font-size:15px}
+.t th{text-align:left;font-weight:600;color:var(--mute);font-size:14px;padding:10px 12px 10px 0;border-bottom:2px solid var(--ink)}
+.t td{padding:12px 12px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.t td:first-child{white-space:nowrap}
+.t td:first-child code{color:var(--acc);font-weight:600;font-size:14px}
+.t .na{color:var(--coral);font-weight:600}
+.sig{font-size:13.5px;color:var(--mute)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px}
+@media(max-width:900px){.cards{grid-template-columns:minmax(0,1fr)}}
+.card{border:1px solid var(--line);border-radius:12px;padding:18px;background:var(--bg)}
+.card p{color:var(--mute);font-size:15px;margin-top:8px}
+.err{background:var(--code);color:var(--codeInk);border-radius:12px;padding:16px 18px;font:14px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;overflow-x:auto;white-space:pre;margin-top:20px}
+.err b{color:var(--coral);font-weight:600}
+.fail li b{color:var(--coral)}
+.mods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media(max-width:1000px){.mods{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.mods{grid-template-columns:minmax(0,1fr)}}
+.mod{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--bg)}
+.mod code{font-weight:600;color:var(--acc);font-size:15px}
+.mod p{font-size:14.5px;color:var(--mute);margin-top:4px}
+.mod.st{border-color:var(--coral)}
+.mod em{font-style:normal;font-size:13px;color:var(--coral);font-weight:600}
+.dep{margin-top:20px;font-size:15px;color:var(--mute)}
+.dep code{color:var(--ink)}
+.phases{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;border-top:4px solid var(--line)}
+.phases li{padding:16px 14px 0 0;position:relative}
+.phases li.done{border-top:4px solid var(--g);margin-top:-4px}
+:root[data-theme=dark] .phases li.done{border-top-color:#a9e3b8}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .phases li.done{border-top-color:#a9e3b8}}
+.phases b{display:block;font:700 18px "Inter Tight",sans-serif}
+.phases span{display:block;font-size:14.5px;color:var(--mute);margin-top:6px}
+.phases i{display:inline-block;font-style:normal;font-size:13px;font-weight:600;margin-top:10px;padding:2px 9px;border-radius:99px;background:var(--soft);color:var(--acc);border:1px solid var(--line)}
+.phases li.next i{color:var(--coral);border-color:var(--coral)}
+@media(max-width:900px){.phases{grid-template-columns:minmax(0,1fr);border-top:0;border-left:4px solid var(--line)}.phases li{padding:0 0 18px 18px}.phases li.done{border-top:0;margin-top:0;border-left:4px solid var(--g);margin-left:-4px}}
+.scope{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:40px}
+@media(max-width:900px){.scope{grid-template-columns:minmax(0,1fr)}}
+.scope ul{margin:10px 0 0;padding-left:18px;color:var(--mute);font-size:15px}
+.scope li{margin:5px 0}
+.scope h3 small{font:500 14px Inter,sans-serif;color:var(--mute);margin-left:6px}
+footer{background:var(--g);color:var(--lime);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:14px 32px;align-items:center}
+footer .brand{margin-right:auto}
+footer a{color:#fff}
+.origin{width:100%;padding-top:18px;border-top:1px solid #ffffff26;font-size:16px}
+.origin a:first-of-type{font-weight:600;display:inline-block;padding-block:6px}
+.origin span{color:var(--limeM);font-size:14px;overflow-wrap:anywhere}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--mute);font-size:13px}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="hero band">
+  <div class="wrap">
+    <nav class="nav" aria-label="Main">
+      <a class="brand" href="#top" id="top">
+        <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#e6f5c8"/><rect x="7" y="15" width="4" height="8" rx="1" fill="#00463c"/><rect x="13" y="10" width="4" height="13" rx="1" fill="#00463c"/><rect x="19" y="6" width="4" height="17" rx="1" fill="#ff6f59"/></svg>
+        QDash
+      </a>
+      <div class="links scroll">
+        <a href="#how">How it works</a>
+        <a href="#start">Quick start</a>
+        <a href="#api">API</a>
+        <a href="#behaviour">Edge cases</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#roadmap">Roadmap</a>
+        <a href="https://github.com/moshekhorshidi/qdash">GitHub ↗</a>
+      </div>
+    </nav>
+
+    <div class="stage">
+      <div>
+        <h1>Build dashboards, not boilerplate.</h1>
+        <p class="lede">QDash turns a Pandas DataFrame into an interactive Streamlit dashboard. You declare the filters, KPIs, charts and table; QDash wires every one of them to the same filtered data.</p>
+        <div class="install">
+          <code id="pip">pip install git+https://github.com/moshekhorshidi/qdash</code>
+          <button class="copy" data-copy="pip" type="button">Copy</button>
+        </div>
+        <p class="note">Not on PyPI yet. The proposed distribution name is <code>qdash-streamlit</code>; the existing <code>qdash</code> package on PyPI is unrelated.</p>
+
+        <figure class="panel">
+          <header><span>app.py</span><button class="copy" data-copy="hero-code" type="button">Copy</button></header>
+<pre id="hero-code" class="hl-py">import pandas as pd
+import qdash as qd
+
+df = pd.read_csv("sales.csv", parse_dates=["Date"])
+dash = qd.Dashboard(df, title="Sales Analytics")
+dash.add_filter("Year", default=[2025])
+dash.add_filter("Country")
+dash.add_filter("Category")
+dash.add_kpi("Revenue", agg="sum", label="Total revenue")
+dash.add_kpi("Profit", agg="mean", label="Average profit")
+dash.add_kpi("Orders", agg="sum", label="Total orders")
+dash.add_chart("bar", x="Country", y="Revenue")
+dash.add_chart("pie", x="Category", y="Revenue")
+dash.add_chart("line", x="Date", y="Revenue")
+dash.add_table()
+dash.run()</pre>
+        </figure>
+      </div>
+
+      <div class="right">
+        <div class="app" role="region" aria-label="Live demo of the dashboard app.py produces">
+          <div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url">localhost:8501 · streamlit run app.py</span></div>
+          <div class="body">
+            <aside>
+              <h4>Filters</h4>
+              <div id="filters"></div>
+              <button class="reset" id="reset" type="button" data-line="15">Reset filters</button>
+            </aside>
+            <main id="main">
+              <h3 class="sttitle hlt" data-line="4">Sales Analytics</h3>
+              <div id="empty"></div>
+              <div class="row r3" id="kpis"></div>
+              <div id="charts">
+                <div class="row r2">
+                  <div class="chart hlt" data-line="11"><svg id="bar" role="img" aria-label="Bar chart of revenue by country"></svg></div>
+                  <div class="chart hlt" data-line="12"><svg id="pie" role="img" aria-label="Pie chart of revenue by category"></svg></div>
+                </div>
+                <div class="row"><div class="chart hlt" data-line="13"><svg id="line" role="img" aria-label="Line chart of revenue by date"></svg></div></div>
+              </div>
+              <div class="hlt" data-line="14">
+                <p class="sub">Data preview</p>
+                <p class="cap" id="count"></p>
+                <div class="grid" tabindex="0" aria-label="Filtered records"><table id="table"></table></div>
+              </div>
+            </main>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="readout" id="readout" aria-live="polite">Every KPI, chart and table reads the rows that pass the sidebar filters.</p>
+    <p class="sample">Synthetic sample data (288 monthly rows, 2024–2025). The demo recomputes in your browser with the same rules QDash applies in Python; hover a component to find the line that declared it.</p>
+
+    <ul class="figs">
+      <li><b>15</b><span>lines of Python for the dashboard above</span></li>
+      <li><b>0</b><span>lines of widget, layout or state code</span></li>
+      <li><b>7</b><span>aggregations: sum, mean, median, min, max, count, nunique</span></li>
+      <li><b>3</b><span>chart kinds: bar, line and pie, drawn with Plotly</span></li>
+    </ul>
+  </div>
+</header>
+
+<section class="band" id="how">
+  <div class="wrap">
+    <div class="head">
+      <h2>One filtered DataFrame feeds every component</h2>
+      <p>Streamlit already reruns your script after each widget change and keeps widget state between runs. QDash leans on that: on each run it reads the sidebar selections, filters the original data once, and hands the result to every KPI, chart and table. You never write that wiring.</p>
+    </div>
+
+    <div class="flow" aria-label="Filtering pipeline">
+      <div class="step"><b>Your DataFrame</b><span>Prepared with Pandas, never modified</span></div>
+      <span class="arrow" aria-hidden="true">→</span>
+      <div class="step"><b>Sidebar filters</b><span>One multiselect per <code>add_filter</code></span></div>
+      <span class="arrow" aria-hidden="true">→</span>
+      <div class="step key"><b>Filtered DataFrame</b><span>Built once per rerun with <code>.isin()</code> masks</span></div>
+      <span class="arrow" aria-hidden="true">→</span>
+      <div class="step"><b>KPIs · charts · table</b><span>All read the same rows</span></div>
+    </div>
+
+    <div class="two">
+      <figure class="code">
+        <figcaption>The whole filtering engine, from <code>filters.py</code></figcaption>
+        <button class="copy" data-copy="engine" type="button">Copy</button>
+<pre id="engine" class="hl-py">def apply_filters(data, selections):
+    mask = pd.Series(True, index=data.index, dtype=bool)
+    for column, values in selections.items():
+        mask &amp;= data[column].isin(list(values))
+    return data.loc[mask].copy()</pre>
+      </figure>
+      <ul class="rules">
+        <li><b>OR within a filter.</b> Picking Israel and UK keeps rows from either country.</li>
+        <li><b>AND across filters.</b> Country = Israel with Category = Electronics keeps rows that match both.</li>
+        <li><b>Empty selection means no rows.</b> KPIs then show 0 or N/A, charts are left out and the table is empty.</li>
+        <li><b>Nulls drop out of filtered columns.</b> Options never include nulls, so a row with a null Country is excluded once Country is filtered. Columns you don't filter keep their nulls.</li>
+        <li><b>State survives reruns.</b> Each filter's widget key is <code>qdash:{key}:filter:{column}</code>. Reset filters restores every configured default in one click.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="start">
+  <div class="wrap">
+    <div class="head">
+      <h2>From CSV to dashboard in three steps</h2>
+      <p>QDash runs inside your Streamlit app: no backend, database, REST API or front-end build. Python 3.10 or newer, with Pandas 2.0+, Streamlit 1.40+ and Plotly 5.18+.</p>
+    </div>
+    <div class="steps">
+      <div>
+        <h3>Install</h3>
+        <figure class="code"><button class="copy" data-copy="s1" type="button">Copy</button>
+<pre id="s1">pip install git+https://github.com/moshekhorshidi/qdash</pre></figure>
+        <p>Pulls in Pandas, Streamlit and Plotly.</p>
+      </div>
+      <div>
+        <h3>Declare</h3>
+        <figure class="code"><button class="copy" data-copy="s2" type="button">Copy</button>
+<pre id="s2" class="hl-py">import pandas as pd
+import qdash as qd
+
+df = pd.read_csv("sales.csv")
+dash = qd.Dashboard(df, title="Sales")
+dash.add_filter("Country")
+dash.add_kpi("Revenue", agg="sum")
+dash.add_chart("bar", x="Country", y="Revenue")
+dash.add_table()
+dash.run()</pre></figure>
+        <p>Every <code>add_*</code> call validates and returns the dashboard, so calls can be chained.</p>
+      </div>
+      <div>
+        <h3>Run</h3>
+        <figure class="code"><button class="copy" data-copy="s3" type="button">Copy</button>
+<pre id="s3">streamlit run app.py</pre></figure>
+        <p><code>run()</code> renders into the current Streamlit run and returns. It never starts a second server.</p>
+      </div>
+    </div>
+    <div class="docker">
+      <div>
+        <h3>Or run everything in Docker</h3>
+        <p>The repository ships a Dockerfile and a Compose file with the two example apps, the test suite and a preview of this site.</p>
+      </div>
+      <figure class="code"><button class="copy" data-copy="s4" type="button">Copy</button>
+<pre id="s4">docker compose up demo          # sales example   → http://localhost:8501
+docker compose up stock         # Stock_Dashboard → http://localhost:8502
+docker compose run --rm test    # ruff + pytest (unit and AppTest)
+docker compose up site          # this site       → http://localhost:8000</pre></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="api">
+  <div class="wrap">
+    <div class="head">
+      <h2>Six methods cover the whole first release</h2>
+      <p>Registration validates immediately and raises <code>ConfigurationError</code>, a <code>ValueError</code>, naming the column or argument at fault. Nothing renders until <code>run()</code>, and <code>import qdash</code> doesn't even import Streamlit.</p>
+    </div>
+    <div class="scroll">
+    <table class="t stack">
+      <thead><tr><th>Method</th><th>What it adds</th><th>Signature</th></tr></thead>
+      <tbody>
+        <tr><td><code>qd.Dashboard</code></td><td>The dashboard over one DataFrame with unique string column names. <code>key</code> namespaces widget keys.</td><td class="sig"><code>Dashboard(data, title="Dashboard", *, key="main")</code></td></tr>
+        <tr><td><code>add_filter</code></td><td>A sidebar multiselect. Options are the column's distinct non-null values in order of first appearance; <code>default=None</code> selects them all.</td><td class="sig"><code>add_filter(column, *, label=None, default=None)</code></td></tr>
+        <tr><td><code>add_kpi</code></td><td>A KPI card. <code>format</code> is a Python format spec; by default counts and integer sums use <code>",.0f"</code>, everything else <code>",.2f"</code>.</td><td class="sig"><code>add_kpi(column, *, agg="sum", label=None, format=None)</code></td></tr>
+        <tr><td><code>add_chart</code></td><td>A bar, line or pie chart of <code>agg(y)</code> grouped by <code>x</code>. Default title: “Revenue by Country”.</td><td class="sig"><code>add_chart(kind, *, x, y, agg="sum", title=None)</code></td></tr>
+        <tr><td><code>add_table</code></td><td>An interactive table of the filtered rows, optionally limited to some columns. Never aggregated.</td><td class="sig"><code>add_table(*, columns=None, title="Data preview")</code></td></tr>
+        <tr><td><code>run</code></td><td>Renders the page: wide layout, sidebar filters, up to 3 KPIs and 2 charts per row, tables below.</td><td class="sig"><code>run() -> None</code></td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <div class="two" style="margin-top:48px">
+      <div>
+        <h3>Aggregations</h3>
+        <table class="t" style="margin-top:14px">
+          <thead><tr><th>agg</th><th>Column</th><th>No rows</th><th>All null</th></tr></thead>
+          <tbody>
+            <tr><td><code>sum</code></td><td>numeric</td><td>0</td><td class="na">N/A</td></tr>
+            <tr><td><code>mean</code></td><td>numeric</td><td class="na">N/A</td><td class="na">N/A</td></tr>
+            <tr><td><code>median</code></td><td>numeric</td><td class="na">N/A</td><td class="na">N/A</td></tr>
+            <tr><td><code>min</code> / <code>max</code></td><td>numeric</td><td class="na">N/A</td><td class="na">N/A</td></tr>
+            <tr><td><code>count</code></td><td>any</td><td>0</td><td>0</td></tr>
+            <tr><td><code>nunique</code></td><td>any</td><td>0</td><td>0</td></tr>
+          </tbody>
+        </table>
+        <p class="dep"><code>count</code> counts non-null cells, not summed quantities. A mean of nothing is N/A, never a misleading zero.</p>
+      </div>
+      <div>
+        <h3>Charts</h3>
+        <ul class="rules" style="margin-top:14px">
+          <li><b>bar</b> · vertical bars, <code>x</code> treated as categories in order of first appearance.</li>
+          <li><b>line</b> · <code>x</code> must be numeric or datetime (parse dates first) and is sorted ascending, with markers.</li>
+          <li><b>pie</b> · slices must be non-negative with a positive total; otherwise a warning replaces the chart and the rest of the page still renders.</li>
+          <li><b>y</b> must be numeric unless <code>agg</code> is <code>count</code> or <code>nunique</code>. Groups whose value is undefined are dropped.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="behaviour">
+  <div class="wrap">
+    <div class="head">
+      <h2>Mistakes fail at registration, data problems degrade gently</h2>
+      <p>Configuration errors stop the script before anything draws, with a message that names columns and arguments but never quotes your records. Problems that only appear for some filter selections show a message in place and leave the rest of the page working.</p>
+    </div>
+    <div class="two">
+      <div>
+        <h3>Raises <code>ConfigurationError</code></h3>
+        <ul class="rules fail" style="margin-top:14px">
+          <li><b>Unknown names.</b> A column, aggregation or chart kind that doesn't exist.</li>
+          <li><b>Wrong types.</b> A numeric aggregation on text, or a line chart over a text <code>x</code>.</li>
+          <li><b>Bad filters.</b> A duplicate filter, a default that isn't a list or names a value the column never contains, list or mixed-type values, or more than 1,000 options.</li>
+          <li><b>Bad formats.</b> A format spec that can't format numbers, such as <code>"d"</code>.</li>
+        </ul>
+        <div class="err"><b>ConfigurationError</b>: x='Nation' is not a column of the data.
+Available columns: 'Date', 'Year', 'Country', 'Category',
+'Revenue', 'Profit', 'Orders'.</div>
+      </div>
+      <div>
+        <h3>Handled at runtime</h3>
+        <ul class="rules" style="margin-top:14px">
+          <li><b>No matching rows.</b> An info message, KPIs at 0 or N/A, charts left out, an empty table.</li>
+          <li><b>Negative pie slices.</b> A warning in the chart's place.</li>
+          <li><b>Nothing to plot.</b> A one-line caption where the chart would be.</li>
+          <li><b>Data changed between reruns.</b> Selections for values that no longer exist are dropped before the widgets are drawn.</li>
+          <li><b>Your DataFrame.</b> Never modified: filtering returns a copy, and tests check the original is unchanged after a run.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="architecture">
+  <div class="wrap">
+    <div class="head">
+      <h2>Eight modules, dependencies pointing one way</h2>
+      <p>One public class, a set of frozen specification dataclasses, and pure Pandas and Plotly functions that can be tested without Streamlit. Only the renderer touches Streamlit.</p>
+    </div>
+    <div class="mods">
+      <div class="mod"><code>dashboard.py</code><p>Public facade: holds the data and specs, validates each registration, delegates <code>run()</code>.</p></div>
+      <div class="mod"><code>specs.py</code><p>Frozen dataclasses for filters, KPIs, charts and tables, plus default labels.</p></div>
+      <div class="mod"><code>validation.py</code><p>Schema, types, aggregations, defaults, formats and cardinality checks.</p></div>
+      <div class="mod"><code>exceptions.py</code><p><code>QDashError</code>, <code>ConfigurationError</code>, <code>ChartDataError</code>.</p></div>
+      <div class="mod"><code>filters.py</code><p>Pure option discovery, mask composition and selection reconciling.</p></div>
+      <div class="mod"><code>metrics.py</code><p>Pure KPI aggregation, empty and null rules, number formatting.</p></div>
+      <div class="mod"><code>charts.py</code><p>Pure grouped aggregation and Plotly figure building.</p></div>
+      <div class="mod st"><code>renderer.py</code> <em>Streamlit</em><p>Widget keys, reset callback, automatic layout, status messages.</p></div>
+    </div>
+    <p class="dep"><code>dashboard</code> → <code>specs</code>, <code>validation</code>, <code>renderer</code> · <code>renderer</code> → <code>filters</code>, <code>metrics</code>, <code>charts</code>, Streamlit · feature modules → <code>specs</code>, Pandas, Plotly. No feature module imports the dashboard or the renderer.</p>
+  </div>
+</section>
+
+<section class="band alt" id="roadmap">
+  <div class="wrap">
+    <div class="head">
+      <h2>Version 0.1 stays small on purpose</h2>
+      <p>One DataFrame, one page, a fixed automatic layout. The first four phases are built and tested; the release itself waits on a final package name and license review.</p>
+    </div>
+    <ol class="phases">
+      <li class="done"><b>Foundation</b><span>Package skeleton, typed specs, facade, validators</span><i>Done</i></li>
+      <li class="done"><b>Core engine</b><span>Filtering, KPI aggregation, empty and null rules</span><i>Done</i></li>
+      <li class="done"><b>Visualization</b><span>Plotly charts, automatic layout, tables, both examples</span><i>Done</i></li>
+      <li class="done"><b>Quality</b><span>Unit and AppTest suites, passing on Python 3.12 and on the minimum dependencies; CI covers 3.10–3.13</span><i>Done</i></li>
+      <li class="next"><b>Distribution</b><span>Name and license approval, TestPyPI, trusted publishing</span><i>Next</i></li>
+    </ol>
+    <div class="scope">
+      <div><h3>In v0.1 <small>shipped in this repository</small></h3><ul><li>Automatic sidebar filters with defaults</li><li>Reset filters</li><li>KPI cards with seven aggregations</li><li>Bar, pie and line charts</li><li>Automatic layout</li><li>Interactive data table</li></ul></div>
+      <div><h3>Later <small>kept compatible with the simple API</small></h3><ul><li>Date and numeric range filters</li><li>Cascading filters</li><li>Horizontal bars and user-selectable axes</li><li>Custom sections and themes</li><li>CSV, Excel and SQL helpers</li><li>Multipage dashboards</li></ul></div>
+      <div><h3>Not planned <small>out of scope</small></h3><ul><li>A drag-and-drop editor</li><li>Authentication or row-level security: pass only the rows a viewer may see</li><li>A separate backend or hosted service</li><li>Telemetry or network calls from library code</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <svg width="26" height="26" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#e6f5c8"/><rect x="7" y="15" width="4" height="8" rx="1" fill="#00463c"/><rect x="13" y="10" width="4" height="13" rx="1" fill="#00463c"/><rect x="19" y="6" width="4" height="17" rx="1" fill="#ff6f59"/></svg>
+      QDash 0.1.0
+    </a>
+    <span>Built on Streamlit, Pandas and Plotly</span>
+    <span>MIT license (proposed)</span>
+    <a href="https://github.com/moshekhorshidi/qdash">Source on GitHub</a>
+    <p class="origin">QDash grew out of my first dashboard, the Stock Dashboard. <a href="https://stockdashboard-by-moshe-khorshidi.streamlit.app/">Open the live Stock Dashboard ↗</a> <span>stockdashboard-by-moshe-khorshidi.streamlit.app</span> · <a href="https://github.com/moshekhorshidi/Stock_Dashboard">its source</a></p>
+  </div>
+</footer>
+
+<script>
+{
+const DATA=[[0,0,0,14698,1718,35],[0,0,1,5585,503,60],[0,0,2,9833,-100,16],[0,1,0,24937,3369,54],[0,1,1,10895,1061,142],[0,1,2,19323,1871,34],[0,2,0,16377,2067,36],[0,2,1,8762,1628,95],[0,2,2,11514,1345,19],[0,3,0,21972,1126,55],[0,3,1,7985,1658,93],[0,3,2,13876,1779,23],[1,0,0,12858,1824,30],[1,0,1,6475,898,77],[1,0,2,10008,485,16],[1,1,0,29676,3098,69],[1,1,1,12118,2468,133],[1,1,2,20241,640,33],[1,2,0,17735,783,44],[1,2,1,7006,1010,81],[1,2,2,12054,257,21],[1,3,0,21523,910,53],[1,3,1,9467,1738,105],[1,3,2,13938,915,23],[2,0,0,15403,1101,39],[2,0,1,7021,1164,81],[2,0,2,11238,122,20],[2,1,0,28505,2466,67],[2,1,1,14766,1901,193],[2,1,2,21805,203,39],[2,2,0,17989,2196,41],[2,2,1,7933,1794,101],[2,2,2,13813,1260,24],[2,3,0,27149,1476,62],[2,3,1,11159,1134,131],[2,3,2,14718,630,23],[3,0,0,17768,2155,42],[3,0,1,6415,1430,78],[3,0,2,11562,664,19],[3,1,0,32353,1908,84],[3,1,1,15776,2148,185],[3,1,2,22491,1643,37],[3,2,0,19337,2646,42],[3,2,1,9944,2246,126],[3,2,2,15054,453,24],[3,3,0,24410,1158,58],[3,3,1,9134,1073,111],[3,3,2,17729,-195,27],[4,0,0,18965,725,44],[4,0,1,7407,1040,91],[4,0,2,11799,839,21],[4,1,0,29108,2324,68],[4,1,1,15329,2032,189],[4,1,2,21176,2441,35],[4,2,0,23534,3985,62],[4,2,1,7713,1309,85],[4,2,2,14884,743,26],[4,3,0,28105,3217,63],[4,3,1,11855,1778,144],[4,3,2,14527,-97,22],[5,0,0,15416,2184,34],[5,0,1,7971,1228,93],[5,0,2,12279,221,21],[5,1,0,31610,4230,83],[5,1,1,15563,2673,185],[5,1,2,20683,655,36],[5,2,0,21656,437,50],[5,2,1,8335,1562,108],[5,2,2,14412,1804,25],[5,3,0,25855,662,57],[5,3,1,10180,2431,124],[5,3,2,15746,2,28],[6,0,0,16672,920,44],[6,0,1,6909,1115,74],[6,0,2,9789,703,15],[6,1,0,31434,4930,81],[6,1,1,14593,3115,181],[6,1,2,20981,1250,37],[6,2,0,21066,2647,53],[6,2,1,8679,1845,106],[6,2,2,13400,518,24],[6,3,0,22735,534,56],[6,3,1,9274,1235,103],[6,3,2,13783,1734,21],[7,0,0,17583,719,45],[7,0,1,7686,1404,83],[7,0,2,9744,-119,15],[7,1,0,38021,1639,98],[7,1,1,15435,1862,187],[7,1,2,20938,1837,34],[7,2,0,18713,2827,47],[7,2,1,8159,1394,100],[7,2,2,15870,1204,26],[7,3,0,28370,2420,66],[7,3,1,11228,2587,129],[7,3,2,18833,-242,32],[8,0,0,19208,782,44],[8,0,1,6693,1111,79],[8,0,2,11801,-30,18],[8,1,0,32436,1272,84],[8,1,1,13247,2770,169],[8,1,2,23854,734,38],[8,2,0,22346,1321,50],[8,2,1,9812,1894,107],[8,2,2,14980,353,26],[8,3,0,21884,2132,48],[8,3,1,9598,1676,111],[8,3,2,16305,-1,26],[9,0,0,16865,2008,39],[9,0,1,7182,1239,90],[9,0,2,12606,-20,21],[9,1,0,31956,5284,73],[9,1,1,14257,2991,158],[9,1,2,21008,2482,36],[9,2,0,23696,2015,60],[9,2,1,9407,1246,105],[9,2,2,13324,67,21],[9,3,0,27556,794,72],[9,3,1,12066,2238,153],[9,3,2,15522,1438,25],[10,0,0,20346,791,50],[10,0,1,7888,1150,102],[10,0,2,14062,930,24],[10,1,0,38616,3316,96],[10,1,1,18550,4131,204],[10,1,2,29756,504,52],[10,2,0,23016,1430,51],[10,2,1,12327,1182,141],[10,2,2,16056,1990,29],[10,3,0,27048,3843,60],[10,3,1,14316,2048,183],[10,3,2,21409,1162,35],[11,0,0,23068,1930,59],[11,0,1,10460,1756,121],[11,0,2,13663,324,23],[11,1,0,47463,2267,106],[11,1,1,18230,2595,197],[11,1,2,31056,-167,52],[11,2,0,25886,700,59],[11,2,1,12839,2654,139],[11,2,2,20200,917,32],[11,3,0,34707,3364,77],[11,3,1,15119,1897,197],[11,3,2,20064,2131,32],[12,0,0,13571,2073,30],[12,0,1,5876,757,64],[12,0,2,10403,-140,18],[12,1,0,34377,4395,88],[12,1,1,12485,1878,135],[12,1,2,20441,1257,31],[12,2,0,19075,1907,48],[12,2,1,8639,1321,100],[12,2,2,13215,205,21],[12,3,0,21790,1299,55],[12,3,1,10038,2310,114],[12,3,2,15296,122,24],[13,0,0,14798,1678,36],[13,0,1,5823,555,68],[13,0,2,8692,234,15],[13,1,0,30799,3833,68],[13,1,1,13018,1825,145],[13,1,2,18733,403,28],[13,2,0,16547,1051,39],[13,2,1,8358,1182,102],[13,2,2,14141,99,24],[13,3,0,22499,2754,55],[13,3,1,10006,2228,129],[13,3,2,16400,83,25],[14,0,0,15471,2074,34],[14,0,1,8460,1999,101],[14,0,2,10582,1170,16],[14,1,0,31060,1181,80],[14,1,1,14095,1524,164],[14,1,2,20470,237,31],[14,2,0,19671,1667,51],[14,2,1,8605,1403,104],[14,2,2,12427,425,19],[14,3,0,23861,2036,62],[14,3,1,12599,1378,140],[14,3,2,18632,653,31],[15,0,0,18283,1122,47],[15,0,1,8423,1510,101],[15,0,2,11024,148,20],[15,1,0,32040,4026,78],[15,1,1,16095,2273,185],[15,1,2,23178,1411,36],[15,2,0,18987,1791,50],[15,2,1,9665,2277,125],[15,2,2,13131,92,20],[15,3,0,30630,4890,68],[15,3,1,10991,2420,119],[15,3,2,15768,259,27],[16,0,0,16016,2377,36],[16,0,1,7695,1572,86],[16,0,2,13395,-263,24],[16,1,0,37484,1406,84],[16,1,1,17269,2499,206],[16,1,2,25979,2856,47],[16,2,0,26175,2418,69],[16,2,1,10963,2592,141],[16,2,2,15995,2018,28],[16,3,0,27340,2197,65],[16,3,1,10510,1127,130],[16,3,2,15818,1589,26],[17,0,0,20413,3417,54],[17,0,1,6690,658,77],[17,0,2,11985,92,19],[17,1,0,34712,5233,87],[17,1,1,15507,3542,193],[17,1,2,24620,301,40],[17,2,0,20187,2414,46],[17,2,1,9947,1782,122],[17,2,2,15860,1529,27],[17,3,0,24184,3320,58],[17,3,1,11340,1269,122],[17,3,2,18630,1666,30],[18,0,0,17370,2378,38],[18,0,1,7041,808,77],[18,0,2,13039,1672,20],[18,1,0,40188,5077,99],[18,1,1,15602,3077,182],[18,1,2,22795,37,34],[18,2,0,19660,2539,50],[18,2,1,9405,1252,121],[18,2,2,16644,72,30],[18,3,0,28118,1942,72],[18,3,1,12122,1171,139],[18,3,2,18735,1685,30],[19,0,0,15623,1807,37],[19,0,1,6888,624,75],[19,0,2,10895,562,19],[19,1,0,32184,1662,78],[19,1,1,14314,2073,179],[19,1,2,21385,408,33],[19,2,0,25643,1333,67],[19,2,1,9057,902,100],[19,2,2,14723,-231,22],[19,3,0,29237,4818,68],[19,3,1,11083,1322,134],[19,3,2,18462,-11,33],[20,0,0,16371,2654,39],[20,0,1,7595,1022,99],[20,0,2,13766,81,24],[20,1,0,36137,2082,93],[20,1,1,16747,1587,210],[20,1,2,27252,2863,47],[20,2,0,24541,1483,61],[20,2,1,8546,918,95],[20,2,2,16817,2114,26],[20,3,0,29095,647,74],[20,3,1,13596,1437,156],[20,3,2,16793,901,25],[21,0,0,17520,1993,46],[21,0,1,8578,1530,105],[21,0,2,14357,1442,22],[21,1,0,40944,2552,91],[21,1,1,16267,2277,189],[21,1,2,28485,2992,49],[21,2,0,27553,3221,63],[21,2,1,11373,2042,148],[21,2,2,17026,1774,29],[21,3,0,31388,1439,69],[21,3,1,10526,1752,128],[21,3,2,20777,1001,31],[22,0,0,21168,1842,53],[22,0,1,9455,986,102],[22,0,2,13542,1597,21],[22,1,0,48284,2956,108],[22,1,1,18326,4395,237],[22,1,2,25820,1485,44],[22,2,0,23893,3319,54],[22,2,1,12306,2367,137],[22,2,2,20031,370,32],[22,3,0,33501,4085,82],[22,3,1,12385,1942,155],[22,3,2,21722,683,35],[23,0,0,26801,3415,65],[23,0,1,11665,2779,131],[23,0,2,17430,1474,27],[23,1,0,46429,7803,111],[23,1,1,20440,3692,228],[23,1,2,29248,1345,47],[23,2,0,27748,1409,61],[23,2,1,12886,2931,144],[23,2,2,19796,-383,30],[23,3,0,40001,1589,94],[23,3,1,17045,2860,196],[23,3,2,26122,1049,41]];
+const CTRY=["Israel","USA","UK","Germany"],CAT=["Electronics","Clothing","Furniture"];
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const rows=DATA.map(r=>({m:r[0],Date:`${2024+Math.floor(r[0]/12)}-${String(r[0]%12+1).padStart(2,"0")}-01`,Year:2024+Math.floor(r[0]/12),Country:CTRY[r[1]],Category:CAT[r[2]],Revenue:r[3],Profit:r[4],Orders:r[5]}));
+const uniq=c=>[...new Set(rows.map(r=>r[c]))];
+const filters=[{col:"Year",def:[2025],line:5},{col:"Country",def:null,line:6},{col:"Category",def:null,line:7}];
+for(const f of filters){f.opts=uniq(f.col);f.def=f.def||f.opts.slice();f.sel=f.def.slice()}
+const kpis=[{col:"Revenue",agg:"sum",label:"Total revenue",fmt:0,line:8},{col:"Profit",agg:"mean",label:"Average profit",fmt:2,line:9},{col:"Orders",agg:"sum",label:"Total orders",fmt:0,line:10}];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const num=(v,d)=>v==null?"N/A":v.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
+const $=id=>document.getElementById(id);
+
+/* code highlighting and line hover links */
+for(const pre of document.querySelectorAll("pre.hl-py")){
+  pre.innerHTML=pre.textContent.split("\n").map((l,i)=>`<span class="ln" data-n="${i}">${esc(l).replace(/(&quot;[^&]*?&quot;|"[^"]*")|(#.*$)|\b(\d+)\b|\b(import|as|def|for|in|return|from)\b|\.(add_\w+|run|read_csv|Dashboard|isin|copy|items|Series|loc)\b/g,(m,s,c,n,k,f)=>s?`<i class="s">${s}</i>`:c?`<i class="c">${c}</i>`:n?`<i class="n">${n}</i>`:k?`<i class="k">${k}</i>`:`.<i class="f">${f}</i>`)||" "}</span>`).join("");
+}
+const heroLines=[...document.querySelectorAll("#hero-code .ln")];
+const mark=(n,on)=>{const l=heroLines[n];if(l)l.classList.toggle("hl",on)};
+document.querySelector(".app").addEventListener("pointerover",e=>{const t=e.target.closest("[data-line]");heroLines.forEach(l=>l.classList.remove("hl"));document.querySelectorAll(".app .hl").forEach(x=>x.classList.remove("hl"));if(t){mark(+t.dataset.line,true);t.classList.add("hl")}});
+document.querySelector(".app").addEventListener("pointerleave",()=>{heroLines.forEach(l=>l.classList.remove("hl"));document.querySelectorAll(".app .hl").forEach(x=>x.classList.remove("hl"))});
+$("hero-code").addEventListener("pointerover",e=>{const l=e.target.closest(".ln");document.querySelectorAll(".app .hl").forEach(x=>x.classList.remove("hl"));heroLines.forEach(x=>x.classList.remove("hl"));if(!l)return;const n=+l.dataset.n;const t=document.querySelector(`.app [data-line="${n}"]`);if(t){t.classList.add("hl");l.classList.add("hl")}});
+$("hero-code").addEventListener("pointerleave",()=>{document.querySelectorAll(".app .hl").forEach(x=>x.classList.remove("hl"));heroLines.forEach(x=>x.classList.remove("hl"))});
+
+/* copy buttons */
+document.addEventListener("click",async e=>{const b=e.target.closest(".copy");if(!b)return;const src=$(b.dataset.copy);const text=src.textContent;try{await navigator.clipboard.writeText(text);b.textContent="Copied"}catch(err){const r=document.createRange();r.selectNodeContents(src);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent="Selected"}setTimeout(()=>b.textContent="Copy",1600)});
+
+/* sidebar */
+function drawFilters(){
+  $("filters").innerHTML=filters.map((f,i)=>{
+    const off=f.opts.filter(o=>!f.sel.includes(o));
+    return `<div class="fl" data-line="${f.line}"><label id="fl${i}">${esc(f.col)}</label>
+      <div class="box" role="group" aria-labelledby="fl${i}">${f.sel.length?f.sel.map(o=>`<button type="button" class="chip on" data-f="${i}" data-v="${esc(o)}" aria-label="Remove ${esc(o)}">${esc(o)} <span aria-hidden="true">×</span></button>`).join(""):`<span class="ph">Choose an option</span>`}</div>
+      ${off.length?`<div class="add">${off.map(o=>`<button type="button" class="chip off" data-f="${i}" data-v="${esc(o)}" aria-label="Add ${esc(o)}">+ ${esc(o)}</button>`).join("")}</div>`:""}</div>`}).join("");
+}
+$("filters").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;const f=filters[+b.dataset.f];const v=f.opts.find(o=>String(o)===b.dataset.v);const fi=b.dataset.f;f.sel=f.sel.includes(v)?f.sel.filter(o=>o!==v):[...f.sel,v];update();const next=$("filters").querySelector(`.chip[data-f="${fi}"][data-v="${CSS.escape(b.dataset.v)}"]`)||$("filters").querySelector(`.chip[data-f="${fi}"]`);if(next)next.focus()});
+$("reset").addEventListener("click",()=>{for(const f of filters)f.sel=f.def.slice();update()});
+
+/* aggregation, mirroring metrics.py and charts.py */
+function agg(list,col,how){const v=list.map(r=>r[col]).filter(x=>x!=null);
+  if(how==="sum")return list.length?v.reduce((a,b)=>a+b,0):0;
+  if(!v.length)return null;
+  return v.reduce((a,b)=>a+b,0)/v.length}
+function group(list,x,y){const m=new Map();for(const r of list)m.set(r[x],(m.get(r[x])||0)+r[y]);return [...m]}
+function ticks(max,n){if(max<=0)return [0];const raw=max/n,p=10**Math.floor(Math.log10(raw)),s=[1,2,2.5,5,10].map(k=>k*p).find(k=>k>=raw);const t=[];for(let v=0;v<=max*1.0001+s;v+=s){t.push(v);if(v>=max)break}return t}
+const short=v=>v>=1e6?(+(v/1e6).toFixed(2))+"M":v>=1e3?(+(v/1e3).toFixed(1))+"k":String(v);
+
+function axisChart(svg,title,pts,kind){
+  const W=svg.clientWidth||300,H=240,L=46,R=10,T=40,B=34;
+  const max=Math.max(...pts.map(p=>p[1]),0);const tk=ticks(max,4);const top=tk[tk.length-1]||1;
+  const X=i=>L+(W-L-R)*(kind==="bar"?(i+.5)/pts.length:(pts.length>1?i/(pts.length-1):.5));
+  const Yv=v=>T+(H-T-B)*(1-v/top);
+  let g=`<text x="0" y="18" font-size="16">${esc(title)}</text>`;
+  g+=tk.map(v=>`<line x1="${L}" x2="${W-R}" y1="${Yv(v)}" y2="${Yv(v)}" stroke="var(--st-grid)"/><text x="${L-6}" y="${Yv(v)+4}" font-size="12" text-anchor="end" opacity=".75">${short(v)}</text>`).join("");
+  const every=Math.max(1,Math.ceil(pts.length/Math.max(2,Math.floor((W-L-R)/64))));
+  if(kind==="bar"){const bw=Math.min(64,(W-L-R)/pts.length*.7);
+    g+=pts.map((p,i)=>`<rect x="${X(i)-bw/2}" y="${Yv(p[1])}" width="${bw}" height="${H-B-Yv(p[1])}" fill="var(--c1)"><title>${esc(p[0])}: ${num(p[1],0)}</title></rect><text x="${X(i)}" y="${H-B+18}" font-size="12" text-anchor="middle">${esc(p[0])}</text>`).join("");
+  }else{
+    g+=`<polyline fill="none" stroke="var(--c1)" stroke-width="2" points="${pts.map((p,i)=>`${X(i)},${Yv(p[1])}`).join(" ")}"/>`;
+    g+=pts.map((p,i)=>`<circle cx="${X(i)}" cy="${Yv(p[1])}" r="3.5" fill="var(--c1)"><title>${esc(p[0])}: ${num(p[1],0)}</title></circle>`+(i%every?"":`<text x="${X(i)}" y="${H-B+18}" font-size="12" text-anchor="middle">${esc(p[0])}</text>`)).join("");
+  }
+  svg.innerHTML=g;
+}
+function pieChart(svg,title,pts){
+  const W=svg.clientWidth||300,H=240,legend=W>300?96:0,cx=(W-legend)/2,cy=136,r=Math.min((W-legend)/2-8,84);
+  const tot=pts.reduce((a,p)=>a+p[1],0);const col=["var(--c1)","var(--c2)","var(--c3)"],txt=["var(--t1)","var(--t2)","var(--t3)"];
+  const order=pts.slice().sort((a,b)=>b[1]-a[1]).map((p,i)=>[p[0],p[1],i]);
+  let a0=-Math.PI/2,g=`<text x="0" y="18" font-size="16">${esc(title)}</text>`;
+  for(const [name,v,ci] of order){const a1=a0+v/tot*2*Math.PI,large=a1-a0>Math.PI?1:0,mid=(a0+a1)/2;
+    const P=(a,rr)=>`${cx+rr*Math.cos(a)},${cy+rr*Math.sin(a)}`;
+    g+=`<path d="M${cx},${cy} L${P(a0,r)} A${r},${r} 0 ${large} 1 ${P(a1,r)} Z" fill="${col[ci]}" stroke="var(--st-bg)" stroke-width="1.5"><title>${esc(name)}: ${num(v,0)}</title></path>`;
+    if(v/tot>.06)g+=`<text x="${cx+r*.62*Math.cos(mid)}" y="${cy+r*.62*Math.sin(mid)+4}" font-size="12.5" text-anchor="middle" style="fill:${txt[ci]}">${(v/tot*100).toFixed(1)}%</text>`;
+    a0=a1}
+  if(legend)g+=order.map((p,i)=>`<rect x="${W-legend+6}" y="${62+i*22}" width="12" height="12" rx="2" fill="${col[i]}"/><text x="${W-legend+24}" y="${72+i*22}" font-size="12.5">${esc(p[0])}</text>`).join("");
+  svg.innerHTML=g;
+}
+
+let current=rows;
+function drawCharts(){
+  if(!current.length)return;
+  axisChart($("bar"),"Revenue by Country",group(current,"Country","Revenue"),"bar");
+  pieChart($("pie"),"Revenue by Category",group(current,"Category","Revenue"));
+  const byDate=group(current,"m","Revenue").sort((a,b)=>a[0]-b[0]).map(([m,v])=>[`${MON[m%12]} ${2024+Math.floor(m/12)}`,v]);
+  axisChart($("line"),"Revenue by Date",byDate,"line");
+}
+function update(){
+  current=rows.filter(r=>filters.every(f=>f.sel.includes(r[f.col])));
+  drawFilters();
+  const empty=!current.length;
+  $("empty").innerHTML=empty?`<div class="info">No records match the current filters. Change or reset the filters in the sidebar.</div>`:"";
+  $("kpis").innerHTML=kpis.map(k=>`<div class="kpi hlt" data-line="${k.line}"><span>${esc(k.label)}</span><b>${num(agg(current,k.col,k.agg),k.fmt)}</b></div>`).join("");
+  $("charts").hidden=empty;
+  drawCharts();
+  $("count").textContent=`${current.length.toLocaleString("en-US")} rows`;
+  const cols=["Date","Year","Country","Category","Revenue","Profit","Orders"],numc=new Set(["Year","Revenue","Profit","Orders"]);
+  $("table").innerHTML=`<thead><tr>${cols.map(c=>`<th class="${numc.has(c)?"r":""}" scope="col">${c}</th>`).join("")}</tr></thead><tbody>${current.map(r=>`<tr>${cols.map(c=>`<td class="${numc.has(c)?"r":""}">${esc(c==="Date"?r.Date+" 00:00:00":r[c])}</td>`).join("")}</tr>`).join("")}</tbody>`;
+  const desc=filters.map(f=>`<code>${esc(f.col)}</code> ${f.sel.length===f.opts.length?`any of ${f.opts.length}`:f.sel.length?"in "+f.sel.map(esc).join(", "):"<i>nothing selected</i>"}`).join(" <b style='font-size:15px'>and</b> ");
+  $("readout").innerHTML=`<b>${current.length}</b> of ${rows.length} rows pass ${desc}. Every KPI, chart and table in the demo reads exactly these rows.`;
+}
+const ro=new ResizeObserver(()=>drawCharts());
+for(const id of ["bar","pie","line"])ro.observe($(id));
+update();
+}
+</script>
+</body>
+</html>
