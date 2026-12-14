@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 from streamlit.testing.v1 import AppTest
 
-from qdash.renderer import EMPTY_MESSAGE, filter_key, reset_key
+from streamdash.renderer import EMPTY_MESSAGE, filter_key, reset_key
 
 HERE = Path(__file__).resolve().parent
 EXAMPLES = HERE.parent / "examples"

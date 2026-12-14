@@ -8,7 +8,7 @@ DataFrame was not modified by ``run()``.
 import pandas as pd
 import streamlit as st
 
-import qdash as qd
+import streamdash as sd
 
 variant = st.session_state.get("variant", "original")
 if variant == "original":
@@ -38,7 +38,7 @@ else:  # UK disappears from the source
     )
 
 before = df.copy(deep=True)
-dash = qd.Dashboard(df, title="Switchable")
+dash = sd.Dashboard(df, title="Switchable")
 dash.add_filter("Country", default=["Israel", "UK"] if variant == "original" else ["Israel"])
 dash.add_filter("Category")
 dash.add_kpi("Revenue", agg="sum", label="Revenue")

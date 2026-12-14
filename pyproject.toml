@@ -3,7 +3,7 @@ requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "qdash-streamlit"
+name = "streamdash"
 version = "0.1.0"
 description = "Declarative dashboards for Streamlit and Pandas"
 readme = "README.md"
@@ -27,15 +27,15 @@ dependencies = ["pandas>=2.0", "streamlit>=1.40", "plotly>=5.18"]
 dev = ["pytest>=8", "ruff>=0.6", "build", "twine"]
 
 [project.urls]
-Homepage = "https://moshekhorshidi.github.io/qdash/"
-Source = "https://github.com/moshekhorshidi/qdash"
-Changelog = "https://github.com/moshekhorshidi/qdash/blob/main/CHANGELOG.md"
+Homepage = "https://moshekhorshidi.github.io/streamdash/"
+Source = "https://github.com/moshekhorshidi/streamdash"
+Changelog = "https://github.com/moshekhorshidi/streamdash/blob/main/CHANGELOG.md"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
-qdash = ["py.typed"]
+streamdash = ["py.typed"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

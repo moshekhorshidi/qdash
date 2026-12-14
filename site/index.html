@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>QDash</title>
-<meta name="claude:search" content="Project website for QDash, an open-source Python library that turns a Pandas DataFrame into an interactive Streamlit dashboard from about fifteen lines of declarative code. Visitors read the quick start beside a live in-browser demo of the resulting sales dashboard, with working sidebar filters, KPI cards, bar, pie and line charts and a data table, then the API reference, filtering rules, architecture and roadmap. Deep green landing page in the style of a library home page or GitHub Pages docs site.">
-<meta name="description" content="QDash turns a Pandas DataFrame into an interactive Streamlit dashboard. Declare filters, KPIs, charts and a table; QDash wires them to one shared filtered dataset.">
+<title>StreamDash</title>
+<meta name="claude:search" content="Project website for StreamDash, an open-source Python library that turns a Pandas DataFrame into an interactive Streamlit dashboard from about fifteen lines of declarative code. Visitors read the quick start beside a live in-browser demo of the resulting sales dashboard, with working sidebar filters, KPI cards, bar, pie and line charts and a data table, then the API reference, filtering rules, architecture and roadmap. Deep green landing page in the style of a library home page or GitHub Pages docs site.">
+<meta name="description" content="StreamDash turns a Pandas DataFrame into an interactive Streamlit dashboard. Declare filters, KPIs, charts and a table; StreamDash wires them to one shared filtered dataset.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
@@ -134,6 +134,8 @@ section.alt{background:var(--soft)}
 .rules b{color:var(--acc)}
 .code{position:relative;margin:0}
 .code pre{background:var(--code);color:var(--codeInk);border-radius:12px;margin:0;padding:16px 0;font-size:14px;line-height:1.6}
+.code pre:not(.hl-py){padding:16px 18px}
+.code pre.wrap{white-space:pre-wrap;overflow-wrap:anywhere;padding-right:88px}
 .code .copy{position:absolute;top:8px;right:8px;min-height:36px;font-size:13px}
 .code figcaption~.copy{top:40px}
 .code figcaption{font-size:14px;color:var(--mute);margin-bottom:8px}
@@ -201,7 +203,7 @@ footer a{color:#fff}
     <nav class="nav" aria-label="Main">
       <a class="brand" href="#top" id="top">
         <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#e6f5c8"/><rect x="7" y="15" width="4" height="8" rx="1" fill="#00463c"/><rect x="13" y="10" width="4" height="13" rx="1" fill="#00463c"/><rect x="19" y="6" width="4" height="17" rx="1" fill="#ff6f59"/></svg>
-        QDash
+        StreamDash
       </a>
       <div class="links scroll">
         <a href="#how">How it works</a>
@@ -210,27 +212,27 @@ footer a{color:#fff}
         <a href="#behaviour">Edge cases</a>
         <a href="#architecture">Architecture</a>
         <a href="#roadmap">Roadmap</a>
-        <a href="https://github.com/moshekhorshidi/qdash">GitHub ↗</a>
+        <a href="https://github.com/moshekhorshidi/streamdash">GitHub ↗</a>
       </div>
     </nav>
 
     <div class="stage">
       <div>
         <h1>Build dashboards, not boilerplate.</h1>
-        <p class="lede">QDash turns a Pandas DataFrame into an interactive Streamlit dashboard. You declare the filters, KPIs, charts and table; QDash wires every one of them to the same filtered data.</p>
+        <p class="lede">StreamDash turns a Pandas DataFrame into an interactive Streamlit dashboard. You declare the filters, KPIs, charts and table; StreamDash wires every one of them to the same filtered data.</p>
         <div class="install">
-          <code id="pip">pip install git+https://github.com/moshekhorshidi/qdash</code>
+          <code id="pip">pip install git+https://github.com/<wbr>moshekhorshidi/<wbr>streamdash</code>
           <button class="copy" data-copy="pip" type="button">Copy</button>
         </div>
-        <p class="note">Not on PyPI yet. The proposed distribution name is <code>qdash-streamlit</code>; the existing <code>qdash</code> package on PyPI is unrelated.</p>
+        <p class="note">Not on PyPI yet. It will be published as <code>streamdash</code>, and then the install is <code>pip install streamdash</code>.</p>
 
         <figure class="panel">
           <header><span>app.py</span><button class="copy" data-copy="hero-code" type="button">Copy</button></header>
 <pre id="hero-code" class="hl-py">import pandas as pd
-import qdash as qd
+import streamdash as sd
 
 df = pd.read_csv("sales.csv", parse_dates=["Date"])
-dash = qd.Dashboard(df, title="Sales Analytics")
+dash = sd.Dashboard(df, title="Sales Analytics")
 dash.add_filter("Year", default=[2025])
 dash.add_filter("Country")
 dash.add_filter("Category")
@@ -277,7 +279,7 @@ dash.run()</pre>
     </div>
 
     <p class="readout" id="readout" aria-live="polite">Every KPI, chart and table reads the rows that pass the sidebar filters.</p>
-    <p class="sample">Synthetic sample data (288 monthly rows, 2024–2025). The demo recomputes in your browser with the same rules QDash applies in Python; hover a component to find the line that declared it.</p>
+    <p class="sample">Synthetic sample data (288 monthly rows, 2024–2025). The demo recomputes in your browser with the same rules StreamDash applies in Python; hover a component to find the line that declared it.</p>
 
     <ul class="figs">
       <li><b>15</b><span>lines of Python for the dashboard above</span></li>
@@ -292,7 +294,7 @@ dash.run()</pre>
   <div class="wrap">
     <div class="head">
       <h2>One filtered DataFrame feeds every component</h2>
-      <p>Streamlit already reruns your script after each widget change and keeps widget state between runs. QDash leans on that: on each run it reads the sidebar selections, filters the original data once, and hands the result to every KPI, chart and table. You never write that wiring.</p>
+      <p>Streamlit already reruns your script after each widget change and keeps widget state between runs. StreamDash leans on that: on each run it reads the sidebar selections, filters the original data once, and hands the result to every KPI, chart and table. You never write that wiring.</p>
     </div>
 
     <div class="flow" aria-label="Filtering pipeline">
@@ -320,7 +322,7 @@ dash.run()</pre>
         <li><b>AND across filters.</b> Country = Israel with Category = Electronics keeps rows that match both.</li>
         <li><b>Empty selection means no rows.</b> KPIs then show 0 or N/A, charts are left out and the table is empty.</li>
         <li><b>Nulls drop out of filtered columns.</b> Options never include nulls, so a row with a null Country is excluded once Country is filtered. Columns you don't filter keep their nulls.</li>
-        <li><b>State survives reruns.</b> Each filter's widget key is <code>qdash:{key}:filter:{column}</code>. Reset filters restores every configured default in one click.</li>
+        <li><b>State survives reruns.</b> Each filter's widget key is <code>streamdash:{key}:filter:{column}</code>. Reset filters restores every configured default in one click.</li>
       </ul>
     </div>
   </div>
@@ -330,23 +332,23 @@ dash.run()</pre>
   <div class="wrap">
     <div class="head">
       <h2>From CSV to dashboard in three steps</h2>
-      <p>QDash runs inside your Streamlit app: no backend, database, REST API or front-end build. Python 3.10 or newer, with Pandas 2.0+, Streamlit 1.40+ and Plotly 5.18+.</p>
+      <p>StreamDash runs inside your Streamlit app: no backend, database, REST API or front-end build. Python 3.10 or newer, with Pandas 2.0+, Streamlit 1.40+ and Plotly 5.18+.</p>
     </div>
     <div class="steps">
       <div>
         <h3>Install</h3>
         <figure class="code"><button class="copy" data-copy="s1" type="button">Copy</button>
-<pre id="s1">pip install git+https://github.com/moshekhorshidi/qdash</pre></figure>
+<pre id="s1" class="wrap">pip install git+https://github.com/<wbr>moshekhorshidi/<wbr>streamdash</pre></figure>
         <p>Pulls in Pandas, Streamlit and Plotly.</p>
       </div>
       <div>
         <h3>Declare</h3>
         <figure class="code"><button class="copy" data-copy="s2" type="button">Copy</button>
 <pre id="s2" class="hl-py">import pandas as pd
-import qdash as qd
+import streamdash as sd
 
 df = pd.read_csv("sales.csv")
-dash = qd.Dashboard(df, title="Sales")
+dash = sd.Dashboard(df, title="Sales")
 dash.add_filter("Country")
 dash.add_kpi("Revenue", agg="sum")
 dash.add_chart("bar", x="Country", y="Revenue")
@@ -379,13 +381,13 @@ docker compose up site          # this site       → http://localhost:8000</pre
   <div class="wrap">
     <div class="head">
       <h2>Six methods cover the whole first release</h2>
-      <p>Registration validates immediately and raises <code>ConfigurationError</code>, a <code>ValueError</code>, naming the column or argument at fault. Nothing renders until <code>run()</code>, and <code>import qdash</code> doesn't even import Streamlit.</p>
+      <p>Registration validates immediately and raises <code>ConfigurationError</code>, a <code>ValueError</code>, naming the column or argument at fault. Nothing renders until <code>run()</code>, and <code>import streamdash</code> doesn't even import Streamlit.</p>
     </div>
     <div class="scroll">
     <table class="t stack">
       <thead><tr><th>Method</th><th>What it adds</th><th>Signature</th></tr></thead>
       <tbody>
-        <tr><td><code>qd.Dashboard</code></td><td>The dashboard over one DataFrame with unique string column names. <code>key</code> namespaces widget keys.</td><td class="sig"><code>Dashboard(data, title="Dashboard", *, key="main")</code></td></tr>
+        <tr><td><code>sd.Dashboard</code></td><td>The dashboard over one DataFrame with unique string column names. <code>key</code> namespaces widget keys.</td><td class="sig"><code>Dashboard(data, title="Dashboard", *, key="main")</code></td></tr>
         <tr><td><code>add_filter</code></td><td>A sidebar multiselect. Options are the column's distinct non-null values in order of first appearance; <code>default=None</code> selects them all.</td><td class="sig"><code>add_filter(column, *, label=None, default=None)</code></td></tr>
         <tr><td><code>add_kpi</code></td><td>A KPI card. <code>format</code> is a Python format spec; by default counts and integer sums use <code>",.0f"</code>, everything else <code>",.2f"</code>.</td><td class="sig"><code>add_kpi(column, *, agg="sum", label=None, format=None)</code></td></tr>
         <tr><td><code>add_chart</code></td><td>A bar, line or pie chart of <code>agg(y)</code> grouped by <code>x</code>. Default title: “Revenue by Country”.</td><td class="sig"><code>add_chart(kind, *, x, y, agg="sum", title=None)</code></td></tr>
@@ -467,7 +469,7 @@ Available columns: 'Date', 'Year', 'Country', 'Category',
       <div class="mod"><code>dashboard.py</code><p>Public facade: holds the data and specs, validates each registration, delegates <code>run()</code>.</p></div>
       <div class="mod"><code>specs.py</code><p>Frozen dataclasses for filters, KPIs, charts and tables, plus default labels.</p></div>
       <div class="mod"><code>validation.py</code><p>Schema, types, aggregations, defaults, formats and cardinality checks.</p></div>
-      <div class="mod"><code>exceptions.py</code><p><code>QDashError</code>, <code>ConfigurationError</code>, <code>ChartDataError</code>.</p></div>
+      <div class="mod"><code>exceptions.py</code><p><code>StreamDashError</code>, <code>ConfigurationError</code>, <code>ChartDataError</code>.</p></div>
       <div class="mod"><code>filters.py</code><p>Pure option discovery, mask composition and selection reconciling.</p></div>
       <div class="mod"><code>metrics.py</code><p>Pure KPI aggregation, empty and null rules, number formatting.</p></div>
       <div class="mod"><code>charts.py</code><p>Pure grouped aggregation and Plotly figure building.</p></div>
@@ -487,8 +489,8 @@ Available columns: 'Date', 'Year', 'Country', 'Category',
       <li class="done"><b>Foundation</b><span>Package skeleton, typed specs, facade, validators</span><i>Done</i></li>
       <li class="done"><b>Core engine</b><span>Filtering, KPI aggregation, empty and null rules</span><i>Done</i></li>
       <li class="done"><b>Visualization</b><span>Plotly charts, automatic layout, tables, both examples</span><i>Done</i></li>
-      <li class="done"><b>Quality</b><span>Unit and AppTest suites, passing on Python 3.12 and on the minimum dependencies; CI covers 3.10–3.13</span><i>Done</i></li>
-      <li class="next"><b>Distribution</b><span>Name and license approval, TestPyPI, trusted publishing</span><i>Next</i></li>
+      <li class="done"><b>Quality</b><span>Unit and AppTest suites, passing in CI on Python 3.10–3.13 and on the minimum dependencies</span><i>Done</i></li>
+      <li class="next"><b>Distribution</b><span>Name chosen: <code>streamdash</code>. Trusted publishing to PyPI, license approval</span><i>Next</i></li>
     </ol>
     <div class="scope">
       <div><h3>In v0.1 <small>shipped in this repository</small></h3><ul><li>Automatic sidebar filters with defaults</li><li>Reset filters</li><li>KPI cards with seven aggregations</li><li>Bar, pie and line charts</li><li>Automatic layout</li><li>Interactive data table</li></ul></div>
@@ -502,12 +504,12 @@ Available columns: 'Date', 'Year', 'Country', 'Category',
   <div class="wrap">
     <a class="brand" href="#top">
       <svg width="26" height="26" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#e6f5c8"/><rect x="7" y="15" width="4" height="8" rx="1" fill="#00463c"/><rect x="13" y="10" width="4" height="13" rx="1" fill="#00463c"/><rect x="19" y="6" width="4" height="17" rx="1" fill="#ff6f59"/></svg>
-      QDash 0.1.0
+      StreamDash 0.1.0
     </a>
     <span>Built on Streamlit, Pandas and Plotly</span>
     <span>MIT license (proposed)</span>
-    <a href="https://github.com/moshekhorshidi/qdash">Source on GitHub</a>
-    <p class="origin">QDash grew out of my first dashboard, the Stock Dashboard. <a href="https://stockdashboard-by-moshe-khorshidi.streamlit.app/">Open the live Stock Dashboard ↗</a> <span>stockdashboard-by-moshe-khorshidi.streamlit.app</span> · <a href="https://github.com/moshekhorshidi/Stock_Dashboard">its source</a></p>
+    <a href="https://github.com/moshekhorshidi/streamdash">Source on GitHub</a>
+    <p class="origin">StreamDash grew out of my first dashboard, the Stock Dashboard. <a href="https://stockdashboard-by-moshe-khorshidi.streamlit.app/">Open the live Stock Dashboard ↗</a> <span>stockdashboard-by-moshe-khorshidi.streamlit.app</span> · <a href="https://github.com/moshekhorshidi/Stock_Dashboard">its source</a></p>
   </div>
 </footer>
 

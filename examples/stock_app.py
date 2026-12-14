@@ -1,4 +1,4 @@
-"""The original Stock_Dashboard, rebuilt with QDash.
+"""The original Stock_Dashboard, rebuilt with StreamDash.
 
     streamlit run examples/stock_app.py
 
@@ -10,13 +10,13 @@ from pathlib import Path
 
 import pandas as pd
 
-import qdash as qd
+import streamdash as sd
 
 df = pd.read_csv(Path(__file__).parent / "data" / "stock.csv")
 stock = "NEW_TARGET_RANGE_TOP_BOUNDARY"
 store = "STORE_TO_ANALYZE_AND_REPLICATE_MARKTING"
 
-app = qd.Dashboard(df, title="Inventory Stock Dashboard")
+app = sd.Dashboard(df, title="Inventory Stock Dashboard")
 for column in ["ON_YEAR", "THE_QUARTER_TO_MATCH_AND_ANALYZE", "ON_MONTH", store]:
     app.add_filter(column)
 for agg in ["sum", "mean", "median"]:

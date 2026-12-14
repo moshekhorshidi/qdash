@@ -14,11 +14,11 @@ from typing import Any, TypeVar
 import pandas as pd
 import streamlit as st
 
-from qdash.charts import build_figure
-from qdash.exceptions import ChartDataError
-from qdash.filters import apply_filters, filter_options, reconcile_selection
-from qdash.metrics import compute_metric, format_metric
-from qdash.specs import ChartSpec, DashboardSpec, FilterSpec, MetricSpec, TableSpec
+from streamdash.charts import build_figure
+from streamdash.exceptions import ChartDataError
+from streamdash.filters import apply_filters, filter_options, reconcile_selection
+from streamdash.metrics import compute_metric, format_metric
+from streamdash.specs import ChartSpec, DashboardSpec, FilterSpec, MetricSpec, TableSpec
 
 T = TypeVar("T")
 
@@ -28,19 +28,19 @@ EMPTY_MESSAGE = "No records match the current filters. Change or reset the filte
 
 
 def filter_key(dashboard_key: str, column: str) -> str:
-    return f"qdash:{dashboard_key}:filter:{column}"
+    return f"streamdash:{dashboard_key}:filter:{column}"
 
 
 def reset_key(dashboard_key: str) -> str:
-    return f"qdash:{dashboard_key}:reset"
+    return f"streamdash:{dashboard_key}:reset"
 
 
 def chart_key(dashboard_key: str, index: int) -> str:
-    return f"qdash:{dashboard_key}:chart:{index}"
+    return f"streamdash:{dashboard_key}:chart:{index}"
 
 
 def table_key(dashboard_key: str, index: int) -> str:
-    return f"qdash:{dashboard_key}:table:{index}"
+    return f"streamdash:{dashboard_key}:table:{index}"
 
 
 def rows(items: Sequence[T], size: int) -> Iterator[Sequence[T]]:

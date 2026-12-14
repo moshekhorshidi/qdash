@@ -1,7 +1,7 @@
-# QDash development and demo image.
-#   docker build -t qdash .
-#   docker run --rm -p 8501:8501 qdash                       # sales demo
-#   docker run --rm qdash pytest                             # test suite
+# StreamDash development and demo image.
+#   docker build -t streamdash .
+#   docker run --rm -p 8501:8501 streamdash                       # sales demo
+#   docker run --rm streamdash pytest                             # test suite
 FROM python:3.12-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
@@ -19,9 +19,9 @@ RUN pip install "pandas>=2.0" "streamlit>=1.40" "plotly>=5.18" \
 
 COPY . .
 RUN pip install --no-deps -e . \
- && useradd --create-home --uid 1000 qdash \
- && chown -R qdash /app
-USER qdash
+ && useradd --create-home --uid 1000 streamdash \
+ && chown -R streamdash /app
+USER streamdash
 
 EXPOSE 8501
 HEALTHCHECK --interval=30s --timeout=5s --start-period=20s \

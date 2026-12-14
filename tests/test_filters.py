@@ -3,7 +3,7 @@ from __future__ import annotations
 import pandas as pd
 import pytest
 
-from qdash.filters import apply_filters, filter_options, reconcile_selection
+from streamdash.filters import apply_filters, filter_options, reconcile_selection
 
 
 def test_no_filters_returns_every_row(sales):

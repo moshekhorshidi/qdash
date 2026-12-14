@@ -5,13 +5,13 @@ import sys
 
 import pandas as pd
 
-import qdash as qd
-from qdash.specs import ChartSpec, FilterSpec, MetricSpec, TableSpec, humanize
+import streamdash as sd
+from streamdash.specs import ChartSpec, FilterSpec, MetricSpec, TableSpec, humanize
 
 
 def test_add_methods_chain_and_register_in_order(sales):
     dash = (
-        qd.Dashboard(sales, title="Sales")
+        sd.Dashboard(sales, title="Sales")
         .add_filter("Country")
         .add_filter("Year", default=[2025], label="Reporting year")
         .add_kpi("Revenue")
@@ -39,7 +39,7 @@ def test_add_methods_chain_and_register_in_order(sales):
 def test_caller_lists_are_copied(sales):
     default = [2025]
     columns = ["Country"]
-    dash = qd.Dashboard(sales).add_filter("Year", default=default).add_table(columns=columns)
+    dash = sd.Dashboard(sales).add_filter("Year", default=default).add_table(columns=columns)
     default.append(2024)
     columns.append("Revenue")
     assert dash.spec.filters[0].default == (2025,)
@@ -54,20 +54,20 @@ def test_default_labels():
 
 
 def test_default_chart_titles(sales):
-    dash = qd.Dashboard(sales).add_chart("bar", x="Country", y="Profit", agg="mean")
+    dash = sd.Dashboard(sales).add_chart("bar", x="Country", y="Profit", agg="mean")
     assert dash.spec.charts[0].title == "Average Profit by Country"
 
 
 def test_registration_does_not_mutate_data(sales):
     before = sales.copy(deep=True)
-    qd.Dashboard(sales).add_filter("Country").add_kpi("Revenue").add_chart(
+    sd.Dashboard(sales).add_filter("Country").add_kpi("Revenue").add_chart(
         "line", x="Year", y="Revenue"
     ).add_table()
     pd.testing.assert_frame_equal(sales, before)
 
 
 def test_spec_is_a_snapshot(sales):
-    dash = qd.Dashboard(sales)
+    dash = sd.Dashboard(sales)
     snapshot = dash.spec
     dash.add_kpi("Revenue")
     assert snapshot.metrics == ()
@@ -75,21 +75,21 @@ def test_spec_is_a_snapshot(sales):
 
 
 def test_repr(sales):
-    text = repr(qd.Dashboard(sales, title="Sales").add_kpi("Revenue"))
+    text = repr(sd.Dashboard(sales, title="Sales").add_kpi("Revenue"))
     assert text.startswith("Dashboard(title='Sales'")
     assert "data=6x6" in text and "kpis=1" in text
 
 
 def test_import_has_no_ui_side_effects():
     code = (
-        "import sys, qdash; "
+        "import sys, streamdash; "
         "assert 'streamlit' not in sys.modules, 'streamlit imported'; "
         "assert 'plotly' not in sys.modules, 'plotly imported'; "
-        "assert qdash.Dashboard and qdash.ConfigurationError; "
-        "print(qdash.__version__)"
+        "assert streamdash.Dashboard and streamdash.ConfigurationError; "
+        "print(streamdash.__version__)"
     )
     result = subprocess.run(
         [sys.executable, "-c", code], capture_output=True, text=True, check=True
     )
-    assert result.stdout.strip() == qd.__version__
+    assert result.stdout.strip() == sd.__version__
     assert result.stderr == ""

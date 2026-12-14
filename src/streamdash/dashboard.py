@@ -6,9 +6,9 @@ from collections.abc import Hashable, Sequence
 
 import pandas as pd
 
-from qdash.exceptions import ConfigurationError
-from qdash.metrics import default_metric_format
-from qdash.specs import (
+from streamdash.exceptions import ConfigurationError
+from streamdash.metrics import default_metric_format
+from streamdash.specs import (
     ChartSpec,
     DashboardSpec,
     FilterSpec,
@@ -18,7 +18,7 @@ from qdash.specs import (
     default_metric_label,
     humanize,
 )
-from qdash.validation import (
+from streamdash.validation import (
     validate_aggregatable,
     validate_aggregation,
     validate_chart,
@@ -149,7 +149,7 @@ class Dashboard:
         Call it once, as the last line of a script started with
         ``streamlit run app.py``. It does not start a server.
         """
-        from qdash.renderer import render  # Streamlit is imported only when rendering.
+        from streamdash.renderer import render  # Streamlit is imported only when rendering.
 
         render(self._data, self.spec)
 

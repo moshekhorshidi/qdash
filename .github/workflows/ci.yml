@@ -64,7 +64,7 @@ jobs:
         run: |
           python -m venv /tmp/smoke
           /tmp/smoke/bin/pip install dist/*.whl
-          cd /tmp && /tmp/smoke/bin/python -c "import sys, qdash; assert 'streamlit' not in sys.modules; print('qdash', qdash.__version__, qdash.Dashboard)"
+          cd /tmp && /tmp/smoke/bin/python -c "import sys, streamdash; assert 'streamlit' not in sys.modules; print('streamdash', streamdash.__version__, streamdash.Dashboard)"
       - uses: actions/upload-artifact@v4
         with:
           name: dist
@@ -75,5 +75,5 @@ jobs:
     needs: [lint]
     steps:
       - uses: actions/checkout@v4
-      - run: docker build -t qdash:ci .
-      - run: docker run --rm qdash:ci pytest -q
+      - run: docker build -t streamdash:ci .
+      - run: docker run --rm streamdash:ci pytest -q

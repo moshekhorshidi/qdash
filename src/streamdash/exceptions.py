@@ -1,17 +1,17 @@
-"""Exceptions raised by QDash.
+"""Exceptions raised by StreamDash.
 
-Every error QDash raises on purpose derives from :class:`QDashError`, so an
+Every error StreamDash raises on purpose derives from :class:`StreamDashError`, so an
 application can catch all of them with one ``except`` clause.
 """
 
 from __future__ import annotations
 
 
-class QDashError(Exception):
-    """Base class for every error raised by QDash."""
+class StreamDashError(Exception):
+    """Base class for every error raised by StreamDash."""
 
 
-class ConfigurationError(QDashError, ValueError):
+class ConfigurationError(StreamDashError, ValueError):
     """A dashboard was configured with an invalid argument.
 
     Raised at registration time (``Dashboard(...)`` and every ``add_*`` call),
@@ -20,7 +20,7 @@ class ConfigurationError(QDashError, ValueError):
     """
 
 
-class ChartDataError(QDashError):
+class ChartDataError(StreamDashError):
     """A registered chart cannot be drawn from the current filtered data.
 
     The renderer shows this as a warning in place of the chart, and the rest

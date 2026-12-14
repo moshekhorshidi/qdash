@@ -1,8 +1,8 @@
-# QDash architecture
+# StreamDash architecture
 
-QDash is one in-process Python package. There is no backend, database, REST API
+StreamDash is one in-process Python package. There is no backend, database, REST API
 or front-end build: Streamlit hosts the Python runtime and the browser UI, and
-QDash only decides what to draw.
+StreamDash only decides what to draw.
 
 ## Components
 
@@ -38,7 +38,7 @@ flowchart TD
 | `metrics.py` | KPI aggregation, empty/null rules, formatting | no |
 | `charts.py` | Grouped aggregation, Plotly figures | no |
 | `renderer.py` | Widget keys, reset callback, layout, status messages | **yes** |
-| `exceptions.py` | `QDashError`, `ConfigurationError`, `ChartDataError` | no |
+| `exceptions.py` | `StreamDashError`, `ConfigurationError`, `ChartDataError` | no |
 
 Dependency direction: `dashboard` → `specs`, `validation`, `renderer`;
 `renderer` → `filters`, `metrics`, `charts`, Streamlit; feature modules →
@@ -51,7 +51,7 @@ so everything except the renderer is testable without Streamlit.
 sequenceDiagram
     actor User
     participant App as Analyst script
-    participant Q as QDash
+    participant Q as StreamDash
     participant St as Streamlit
     participant E as Filter engine
     User->>St: Open page or change a filter
@@ -78,16 +78,16 @@ sequenceDiagram
 
 | Widget | Key |
 |---|---|
-| Filter on `column` | `qdash:{dashboard_key}:filter:{column}` |
-| Reset button | `qdash:{dashboard_key}:reset` |
-| Chart *i* | `qdash:{dashboard_key}:chart:{i}` |
-| Table *i* | `qdash:{dashboard_key}:table:{i}` |
+| Filter on `column` | `streamdash:{dashboard_key}:filter:{column}` |
+| Reset button | `streamdash:{dashboard_key}:reset` |
+| Chart *i* | `streamdash:{dashboard_key}:chart:{i}` |
+| Table *i* | `streamdash:{dashboard_key}:table:{i}` |
 
 `dashboard_key` defaults to `"main"`; give each dashboard on a page its own key.
 
 ## Decisions to review before release
 
-- Distribution name (`qdash` is taken on PyPI; `qdash-streamlit` proposed) and the import name.
+- Name: `streamdash` for both pip and import (chosen 2026-12-14). It is free on PyPI but only reserved by the first upload.
 - MIT license (proposed).
 - Python 3.10+ support floor and the dependency floors (tested in CI with pandas 2.0.3, Streamlit 1.40.0, Plotly 5.18.0).
 - Null handling in filtered columns, and rejecting filters with more than 1,000 options.

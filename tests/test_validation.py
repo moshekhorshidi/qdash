@@ -4,47 +4,47 @@ import numpy as np
 import pandas as pd
 import pytest
 
-import qdash as qd
-from qdash import ConfigurationError
+import streamdash as sd
+from streamdash import ConfigurationError
 
 
 @pytest.fixture
 def dash(sales):
-    return qd.Dashboard(sales, title="Sales")
+    return sd.Dashboard(sales, title="Sales")
 
 
 def test_configuration_error_is_a_value_error():
     assert issubclass(ConfigurationError, ValueError)
-    assert issubclass(ConfigurationError, qd.QDashError)
+    assert issubclass(ConfigurationError, sd.StreamDashError)
 
 
 @pytest.mark.parametrize("data", [None, [1, 2], {"a": [1]}, pd.Series([1])])
 def test_data_must_be_a_dataframe(data):
     with pytest.raises(ConfigurationError, match="pandas DataFrame"):
-        qd.Dashboard(data)
+        sd.Dashboard(data)
 
 
 def test_column_names_must_be_strings():
     with pytest.raises(ConfigurationError, match="string"):
-        qd.Dashboard(pd.DataFrame({0: [1], "b": [2]}))
+        sd.Dashboard(pd.DataFrame({0: [1], "b": [2]}))
 
 
 def test_column_names_must_be_unique():
     frame = pd.DataFrame([[1, 2]], columns=["a", "a"])
     with pytest.raises(ConfigurationError, match="unique"):
-        qd.Dashboard(frame)
+        sd.Dashboard(frame)
 
 
 def test_multiindex_columns_are_rejected():
     frame = pd.DataFrame([[1, 2]], columns=pd.MultiIndex.from_tuples([("a", "x"), ("a", "y")]))
     with pytest.raises(ConfigurationError, match="MultiIndex"):
-        qd.Dashboard(frame)
+        sd.Dashboard(frame)
 
 
 @pytest.mark.parametrize(("argument", "value"), [("title", ""), ("title", "  "), ("key", "")])
 def test_title_and_key_must_be_non_empty(sales, argument, value):
     with pytest.raises(ConfigurationError, match=argument):
-        qd.Dashboard(sales, **{argument: value})
+        sd.Dashboard(sales, **{argument: value})
 
 
 def test_unknown_column_lists_available_columns(dash):
@@ -66,7 +66,7 @@ def test_numeric_aggregation_on_text_column(dash):
 def test_boolean_columns_are_not_numeric_for_sums():
     frame = pd.DataFrame({"flag": [True, False]})
     with pytest.raises(ConfigurationError, match="numeric column"):
-        qd.Dashboard(frame).add_kpi("flag", agg="sum")
+        sd.Dashboard(frame).add_kpi("flag", agg="sum")
 
 
 @pytest.mark.parametrize("fmt", ["d", ",.2q", 12])
@@ -118,25 +118,25 @@ def test_filter_default_values_must_exist(dash):
 def test_filter_rejects_container_values():
     frame = pd.DataFrame({"tags": [["a"], ["b"]]})
     with pytest.raises(ConfigurationError, match="scalar"):
-        qd.Dashboard(frame).add_filter("tags")
+        sd.Dashboard(frame).add_filter("tags")
 
 
 def test_filter_rejects_mixed_types():
     frame = pd.DataFrame({"code": ["A1", 2, "B3"]})
     with pytest.raises(ConfigurationError, match="mixes"):
-        qd.Dashboard(frame).add_filter("code")
+        sd.Dashboard(frame).add_filter("code")
 
 
 def test_filter_accepts_ints_and_floats_together():
     frame = pd.DataFrame({"n": pd.Series([1, 2.5, 3], dtype=object)})
-    qd.Dashboard(frame).add_filter("n")
+    sd.Dashboard(frame).add_filter("n")
 
 
 def test_filter_rejects_high_cardinality():
     frame = pd.DataFrame({"id": np.arange(1001)})
     with pytest.raises(ConfigurationError, match="1,001 distinct"):
-        qd.Dashboard(frame).add_filter("id")
-    qd.Dashboard(frame.head(1000)).add_filter("id")
+        sd.Dashboard(frame).add_filter("id")
+    sd.Dashboard(frame.head(1000)).add_filter("id")
 
 
 def test_table_columns(dash):
@@ -153,5 +153,5 @@ def test_table_columns(dash):
 def test_errors_do_not_quote_record_values():
     frame = pd.DataFrame({"secret": ["s3cr3t-value", 5]})
     with pytest.raises(ConfigurationError) as info:
-        qd.Dashboard(frame).add_filter("secret")
+        sd.Dashboard(frame).add_filter("secret")
     assert "s3cr3t-value" not in str(info.value)

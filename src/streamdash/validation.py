@@ -1,6 +1,6 @@
 """Registration-time validation.
 
-Every check raises :class:`~qdash.exceptions.ConfigurationError` with a
+Every check raises :class:`~streamdash.exceptions.ConfigurationError` with a
 message that names the column or argument at fault. Messages never quote
 record values from the data, only the analyst's own arguments.
 """
@@ -15,9 +15,9 @@ import numpy as np
 import pandas as pd
 from pandas.api import types as ptypes
 
-from qdash.exceptions import ConfigurationError
-from qdash.filters import filter_options
-from qdash.specs import (
+from streamdash.exceptions import ConfigurationError
+from streamdash.filters import filter_options
+from streamdash.specs import (
     AGGREGATIONS,
     CHART_KINDS,
     COUNTING_AGGREGATIONS,

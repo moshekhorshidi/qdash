@@ -3,7 +3,7 @@ from __future__ import annotations
 import pandas as pd
 import pytest
 
-from qdash.metrics import (
+from streamdash.metrics import (
     NOT_AVAILABLE,
     compute_metric,
     default_metric_format,

@@ -4,9 +4,9 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from qdash.charts import aggregate_chart, build_figure, value_column
-from qdash.exceptions import ChartDataError
-from qdash.specs import ChartSpec
+from streamdash.charts import aggregate_chart, build_figure, value_column
+from streamdash.exceptions import ChartDataError
+from streamdash.specs import ChartSpec
 
 
 def spec(kind="bar", x="Country", y="Revenue", agg="sum", title="Chart") -> ChartSpec:

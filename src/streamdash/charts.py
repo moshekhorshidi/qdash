@@ -12,8 +12,8 @@ import plotly.express as px
 import plotly.graph_objects as go
 from pandas.api import types as ptypes
 
-from qdash.exceptions import ChartDataError
-from qdash.specs import ChartSpec
+from streamdash.exceptions import ChartDataError
+from streamdash.specs import ChartSpec
 
 
 def value_column(x: str, y: str, agg: str) -> str:
@@ -49,7 +49,7 @@ def aggregate_chart(data: pd.DataFrame, x: str, y: str, agg: str, kind: str) -> 
 def build_figure(data: pd.DataFrame, spec: ChartSpec) -> go.Figure | None:
     """Build the Plotly figure for ``spec``, or ``None`` if nothing can be plotted.
 
-    Raises :class:`~qdash.exceptions.ChartDataError` when a pie chart would
+    Raises :class:`~streamdash.exceptions.ChartDataError` when a pie chart would
     need negative slices or has no positive total.
     """
     frame = aggregate_chart(data, spec.x, spec.y, spec.agg, spec.kind)
